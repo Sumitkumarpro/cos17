@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extend_features>
+	<app_feature name="com.oplus.smartsidebar.default.off"/>
+	<app_feature name="com.oplus.metis.bind_cpu_cluster_for_different_soc" args="int:2"/>
+	<app_feature name="com.opus.systemui.disable_qs_list" args="String:weixinpay,osie,lris"/>
+	<app_feature name="com.oplus.commercial_product_series" args="String:G"/>
+	<app_feature name="com.oplus.gallery3d.quick_anim_duration_shot"/>
+	<app_feature name="camera.scene.notify.max.target.mem" args="String:8|3072-12|3072"/>
+	<app_feature name="com.oplus.screenrecorder.default.floatview"/>
+	<app_feature name="com.oplus.gallery3d.border_caption_support"/>
+	<app_feature name="com.oplus.gesture.intelligent_perception"/>
+	<app_feature name="com.oplus.gesture.camera_space_gesture_support"/>
+	<app_feature name="com.android.launcher.folder_content_recommend_disable"/>
+	<app_feature name="com.realme.smartdrive.smartdrive_support"/>
+	<app_feature name="com.android.launcher.phone_manager_entrance"/>
+	<app_feature name="com.oplus.smartsidebar.space.roulette.support"/>
+	<app_feature name="com.oplus.bootreg.disable_market_page" args="boolean:true"/>
+	<app_feature name="com.android.launcher.rm_disable_folder_footer_ad" args="boolean:true"/>
+	<app_feature name="com.coloros.gamespace_game_support_body_sensation" args="boolean:true"/>
+	<app_feature name="com.oplus.wallpapers.home_page_reflection_effect" args="boolean:false"/>
+	<app_feature name="com.oplus.quick.video.not_support" args="boolean:false"/>
+	<app_feature name="com.oplus.text.qrcode.not_support" args="boolean:false"/>
+	<app_feature name="com.oplus.gesture.activate_space_gesture" args="boolean:true"/>
+	<app_feature name="com.oplus.ai.camera.not_support" args="boolean:false"/>
+	<app_feature name="com.android.settings.rmfeedback"/>
+	<app_feature name="com.oplus.wallpapers.disable_live_wallpaper" args="boolean:true"/>
+</extend_features>
+<!-- Timestamp 2026-04-24T22:15:52 #c7a62034-5abf-4ab4-a0e4-bf315d5f9e17 -->

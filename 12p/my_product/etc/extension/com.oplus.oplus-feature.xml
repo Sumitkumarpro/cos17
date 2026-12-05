@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oplus-config>
+	<oplus-feature name="oplus.software.support_fluid_entry"/>
+	<oplus-feature name="oplus.software.view.spring_over_scroller"/>
+	<oplus-feature name="oplus.software.fluid_replace_ntf"/>
+	<oplus-feature name="oplus.software.view.rgbnormalize"/>
+	<oplus-feature name="oplus.software.game_engine_vibrator_v1.support"/>
+	<oplus-feature name="oplus.software.uxicon_exp_square_icon"/>
+	<oplus-feature name="oplus.software.screenon_before_special_action_open_camera"/>
+	<oplus-feature name="oplus.software.radio.data_eval4"/>
+	<oplus-feature name="oplus.software.radio.nwpower_amc"/>
+	<oplus-feature name="oplus.software.radio.nwpower_amc_oossearch"/>
+	<oplus-feature name="oplus.software.radio.nwpower_amc_lowmpss_recovery"/>
+	<oplus-feature name="oplus.software.smart_loop_drag"/>
+	<oplus-feature name="oplus.software.adaptive_smooth_animation"/>
+	<oplus-feature name="oplus.software.support_quick_launchapp"/>
+	<oplus-feature name="oplus.software.support_blockable_animation"/>
+	<oplus-feature name="oplus.software.radio.tcp_syn_timeout_tuning"/>
+	<oplus-feature name="oplus.software.radio.network_time_slice"/>
+	<oplus-feature name="oplus.software.radio.low_latency_mode_de4"/>
+	<oplus-feature name="com.oplus.location.car_phone_connection"/>
+	<oplus-feature name="oplus.software.radio.phone_boot"/>
+	<oplus-feature name="oplus.software.radio.sido_fence"/>
+	<oplus-feature name="oplus.software.radio.ai_link_boost_notification"/>
+	<oplus-feature name="oplus.software.radio.ai_link_boost"/>
+</oplus-config>
+<!-- Timestamp 2026-05-11T17:46:07 #6a7ff6ad-ab6b-4c79-9e4a-4c4f4d28b744 -->

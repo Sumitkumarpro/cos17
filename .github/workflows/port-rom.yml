@@ -1,0 +1,316 @@
+name: OxygenOS Porting
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_rom_url:
+        description: 'Base ROM URL (e.g., Realme 12 Pro)'
+        required: true
+        type: string
+      port_rom_url:
+        description: 'Port ROM URL (e.g., OnePlus 11/12)'
+        required: true
+        type: string
+      release_name:
+        description: 'Release name'
+        required: false
+        type: string
+        default: 'latest'
+
+# === ADD THIS: Set permissions for the workflow ===
+permissions:
+  contents: write
+  actions: write
+  checks: write
+  pull-requests: write
+
+env:
+  WORK_DIR: ${{ github.workspace }}
+  RELEASE_TAG: ${{ github.event.inputs.release_name || 'latest' }}
+  BASE_URL: ${{ github.event.inputs.base_rom_url }}
+  PORT_URL: ${{ github.event.inputs.port_rom_url }}
+
+jobs:
+  setup-and-port:
+    name: Setup Environment and Port ROM
+    runs-on: ubuntu-22.04
+    
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    
+    steps:
+      - name: Free Disk Space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          preinstalled-runtimes: true
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          swap-storage: true
+      
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+          fetch-depth: 1
+      
+      - name: Setup Build Environment
+        run: |
+          echo "Setting up build environment..."
+          sudo apt-get update
+          sudo apt-get install -y \
+            aria2 \
+            p7zip-full \
+            zip \
+            unzip \
+            xmlstarlet \
+            brotli \
+            python3 \
+            python3-pip \
+            python3-venv \
+            openjdk-17-jdk \
+            bc \
+            zstd \
+            git \
+            wget \
+            curl \
+            dos2unix \
+            jq \
+            lz4 \
+            lzma \
+            liblzma-dev \
+            python3-dev \
+            build-essential
+
+      - name: Install Python Dependencies
+        run: |
+          # Upgrade pip first
+          python3 -m pip install --upgrade pip setuptools wheel
+          
+          # Install required packages with correct names
+          python3 -m pip install \
+            backports.lzma \
+            cryptography \
+            protobuf \
+            bsdiff4 \
+            lz4 \
+            zstandard \
+            pycryptodome \
+            numpy
+
+      - name: Verify Python Packages
+        run: |
+          python3 -c "import lz4; print('lz4 OK')"
+          python3 -c "import bsdiff4; print('bsdiff4 OK')"
+          python3 -c "import zstandard; print('zstandard OK')"
+
+      - name: Setup Repository Tools and Permissions
+        run: |
+          echo "Setting up tools and permissions..."
+          
+          # Make scripts executable
+          chmod +x port.sh
+          chmod +x setup.sh 2>/dev/null || true
+          
+          # Make all binary files executable
+          echo "Making binaries executable..."
+          find bin/ -type f -exec chmod +x {} \; 2>/dev/null || true
+          find otatools/bin/ -type f -exec chmod +x {} \; 2>/dev/null || true
+          find tools/ -type f -exec chmod +x {} \; 2>/dev/null || true
+          
+          # Specific fix for payload_dumper
+          echo "Fixing payload_dumper permissions..."
+          if [ -f "bin/Linux/x86_64/payload_dumper" ]; then
+            chmod +x bin/Linux/x86_64/payload_dumper
+            echo "Fixed payload_dumper in bin/Linux/x86_64/"
+          fi
+          
+          if [ -f "bin/payload_dumper" ]; then
+            chmod +x bin/payload_dumper
+            echo "Fixed payload_dumper in bin/"
+          fi
+          
+          if [ -f "otatools/bin/payload_dumper" ]; then
+            chmod +x otatools/bin/payload_dumper
+            echo "Fixed payload_dumper in otatools/bin/"
+          fi
+          
+          # Make Python scripts executable
+          find . -name "*.py" -exec chmod +x {} \; 2>/dev/null || true
+          
+          # Check if apktool exists, if not download
+          if [ ! -f "bin/apktool/APKEditor.jar" ]; then
+            mkdir -p bin/apktool
+            wget -O bin/apktool/APKEditor.jar https://github.com/REAndroid/APKEditor/releases/download/V1.4.1/APKEditor-1.4.1.jar
+          fi
+          
+          # Download payload_dumper.py as fallback if not present
+          if [ ! -f "bin/payload_dumper.py" ]; then
+            echo "Downloading payload_dumper.py as fallback..."
+            wget -O bin/payload_dumper.py https://raw.githubusercontent.com/cyxx/extract_android_ota_payload/master/extract_android_ota_payload.py
+            chmod +x bin/payload_dumper.py
+          fi
+          
+          # Verify payload_dumper is now executable
+          echo "Verifying payload_dumper:"
+          ls -la bin/Linux/x86_64/payload_dumper 2>/dev/null || echo "payload_dumper not found in bin/Linux/x86_64/"
+          ls -la bin/payload_dumper 2>/dev/null || echo "payload_dumper not found in bin/"
+          ls -la otatools/bin/payload_dumper 2>/dev/null || echo "payload_dumper not found in otatools/bin/"
+
+      - name: Test payload_dumper
+        run: |
+          echo "Testing payload_dumper..."
+          # Try to find and test payload_dumper
+          if [ -f "bin/Linux/x86_64/payload_dumper" ]; then
+            file bin/Linux/x86_64/payload_dumper
+            ldd bin/Linux/x86_64/payload_dumper 2>/dev/null || echo "Dynamic dependencies check skipped"
+            bin/Linux/x86_64/payload_dumper --help 2>&1 | head -5 || echo "payload_dumper test completed"
+          elif [ -f "bin/payload_dumper" ]; then
+            file bin/payload_dumper
+            bin/payload_dumper --help 2>&1 | head -5 || echo "payload_dumper test completed"
+          else
+            echo "WARNING: No payload_dumper binary found, will use Python fallback"
+          fi
+
+      - name: Run Port Script
+        id: port
+        run: |
+          echo "Starting ROM porting process..."
+          echo "Base ROM: $BASE_URL"
+          echo "Port ROM: $PORT_URL"
+          
+          # Build command
+          CMD="./port.sh \"$BASE_URL\" \"$PORT_URL\""
+          
+          echo "Executing: $CMD"
+          eval $CMD
+          
+          # Find the generated ROM
+          echo "Finding generated ROM..."
+          ROM_FILE=$(find out/ -maxdepth 1 -name "*.zip" -type f 2>/dev/null | head -n 1)
+          
+          if [ -z "$ROM_FILE" ]; then
+            ROM_FILE=$(find out/ -name "*.zip" -type f 2>/dev/null | head -n 1)
+          fi
+          
+          if [ -n "$ROM_FILE" ]; then
+            echo "ROM_FILE=$ROM_FILE" >> $GITHUB_ENV
+            echo "ROM_NAME=$(basename "$ROM_FILE")" >> $GITHUB_ENV
+            echo "Found ROM: $(basename "$ROM_FILE")"
+            ls -la "$ROM_FILE"
+          else
+            echo "No ROM found! Checking directory structure..."
+            ls -la out/ 2>/dev/null || echo "out/ directory not found"
+            find . -name "*.zip" -type f 2>/dev/null | head -10
+            echo "Checking build directory..."
+            ls -la build/ 2>/dev/null || echo "build/ directory not found"
+            exit 1
+          fi
+
+      - name: Upload ROM as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ported-rom-${{ github.run_number }}
+          path: ${{ env.ROM_FILE }}
+          retention-days: 7
+
+      - name: Check if Release Exists
+        id: check-release
+        run: |
+          # Check if release with this tag already exists
+          if gh release view "${{ env.RELEASE_TAG }}" --repo ${{ github.repository }} 2>/dev/null; then
+            echo "release_exists=true" >> $GITHUB_OUTPUT
+          else
+            echo "release_exists=false" >> $GITHUB_OUTPUT
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Delete Existing Release
+        if: steps.check-release.outputs.release_exists == 'true'
+        run: |
+          echo "Deleting existing release: ${{ env.RELEASE_TAG }}"
+          gh release delete "${{ env.RELEASE_TAG }}" --repo ${{ github.repository }} --yes || true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "ROM Build ${{ github.run_number }}"
+          tag_name: ${{ env.RELEASE_TAG }}
+          body: |
+            ## OxygenOS Port Build ${{ github.run_number }}
+            
+            ### Build Details
+            - **Base ROM**: `${{ env.BASE_URL }}`
+            - **Port ROM**: `${{ env.PORT_URL }}`
+            - **Build Date**: ${{ github.event.repository.updated_at }}
+            - **Run ID**: [#${{ github.run_number }}](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
+            
+            ### Flashing Instructions
+            ⚠️ **Warning**: Flashing custom ROMs can brick your device. Proceed at your own risk!
+            
+            1. Unlock bootloader
+            2. Boot into fastboot mode
+            3. Extract the ZIP file
+            4. Run the appropriate script:
+               - Windows: `windows_flash_script.bat`
+               - Linux/Mac: `./mac_linux_flash_script.sh`
+            
+            ### Credits
+            - @GTXLEGEND - Port script
+            - Original porting script by SUMIT
+            
+            ### ⚠️ Disclaimer
+            This is a custom ROM. Use at your own risk. The developers are not responsible for any damage to your device.
+          files: |
+            ${{ env.ROM_FILE }}
+          draft: false
+          prerelease: true
+          fail_on_unmatched_files: true
+          generate_release_notes: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  cleanup:
+    name: Cleanup Old Artifacts
+    runs-on: ubuntu-22.04
+    needs: setup-and-port
+    if: ${{ always() && github.event_name == 'workflow_dispatch' }}
+    
+    steps:
+      - name: Delete Old Artifacts (keep last 5)
+        uses: actions/github-script@v6
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            
+            // Delete old artifacts
+            const artifacts = await github.rest.actions.listArtifactsForRepo({
+              owner,
+              repo
+            });
+            
+            // Sort by creation time and keep only latest 5
+            const sorted = artifacts.data.artifacts
+              .filter(a => a.name.startsWith('ported-rom-'))
+              .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+            
+            const toDelete = sorted.slice(5);
+            for (const art of toDelete) {
+              console.log(`Deleting artifact: ${art.name}`);
+              await github.rest.actions.deleteArtifact({
+                owner,
+                repo,
+                artifact_id: art.id
+              });
+            }
+
+      - name: Clean Up Workspace
+        run: |
+          # Clean large files to free space
+          rm -rf build/baserom/images/ 2>/dev/null || true
+          rm -rf build/portrom/images/ 2>/dev/null || true
+          rm -rf tmp/ 2>/dev/null || true
+          echo "Workspace cleaned"

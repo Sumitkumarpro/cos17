@@ -1,0 +1,27 @@
+<oplus-config>
+    <oplus-feature name="oplus.software.wlan.auto_reconnect" />
+    <oplus-feature name="oplus.software.wlan.assistant" />
+<!-- alan.sun@CONNECTIVITY.WIFI.NETWORK, 2021/8/5, Add for wifi low latency  -->
+    <oplus-feature name="oplus.software.wlan.low_latency" />
+<!-- WangJian@CONNECTIVITY.WIFI.ARCHITECHURE, 2020/06/16   -->
+    <oplus-feature name="oplus.software.wlan.wifi6" />
+    <oplus-feature name="oplus.software.bt.switchlog" />
+<!-- GaoShangxiu@CONNECTIVITY.BT.Audio.Feature.1621909, 2021/10/02,add for support Binuural Record -->
+    <oplus-feature name="oplus.software.bt.binaural_record" />
+<!-- LiXiong@CONNECTIVITY.WIFI.NETWORK.ROUTERBOOST, 2020/09/27   -->
+    <oplus-feature name="oplus.software.wlan.routerboost" />
+<!-- ZhaoXiang@CONNECTIVITY.WIFI.SOFTAP.1644168, 2021/7/3 -->
+    <oplus-feature name="oplus.software.wlan.softap_nss1X1" />
+<!-- ZhaoXiang@CONNECTIVITY.WIFI.NETWORK, 2022/2/25 -->
+    <oplus-feature name="oplus.software.wlan.seamless_switch" />
+<!-- SunZhao@CONNECTIVITY.WIFI.NETSHARE, 2022/12/03, add for netshare -->
+    <oplus-feature name="oplus.software.wlan.net_share" />
+<!-- Zhouhuiquan@CONNECTIVITY.WIFI.CONNECT.3574191, 2022/10/20, Add for wifi connection self cure v3 -->
+    <oplus-feature name="oplus.software.wlan.connection_selfcure_v3" />
+<!--oplus-feature name="oplus.software.wlan.smart_gear" /-->
+    <oplus-feature name="oplus.software.wlan.smart_gear" />
+<!--oplus-feature name="oplus.software.wlan.low_latency_v2" -->
+    <oplus-feature name="oplus.software.wlan.low_latency_v2" />
+<!-- Chenhui@CONNECTIVITY.WIFI.HARDWARE.ATPC, 2023/9/07,add for atpc   -->
+    <oplus-feature name="oplus.software.wlan.atpc" />
+</oplus-config>

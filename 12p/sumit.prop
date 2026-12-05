@@ -1,0 +1,15 @@
+# Spoof bootloader
+ro.secureboot.lockstate=locked
+ro.boot.flash.locked=1
+ro.boot.realme.lockstate=1
+ro.boot.vbmeta.device_state=locked
+ro.boot.verifiedbootstate=green
+ro.boot.veritymode=enforcing
+ro.boot.selinux=enforcing
+ro.boot.warranty_bit=0
+ro.build.tags=release-keys
+ro.is_ever_orange=0
+ro.secure=1
+ro.vendor.boot.warranty_bit=0
+ro.vendor.warranty_bit=0
+ro.warranty_bit=0

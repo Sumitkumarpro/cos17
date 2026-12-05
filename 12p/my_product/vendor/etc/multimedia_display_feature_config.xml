@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<filter-conf>
+    <version>20230822</version>
+    <toggle>1</toggle>
+    <features>
+
+        <feature name="BindCore" enable="1">
+            <!-- big core index, start from 0 -->
+            <bigcore_id>4</bigcore_id>
+            <bigcore_id>5</bigcore_id>
+            <bigcore_id>6</bigcore_id>
+            <bigcore_id>7</bigcore_id>
+        </feature>
+
+        <feature name="OplusFingerPrint" enable="1">
+            <nits>1.694205 2.0015239 3.0009669 4.0008624 5.0033672 6.0017548 7.0055764 10.013523 13.011144 17.000695 21.001106 26.006639 32.009626 38.007011 45.002322 53.014561 62.01503 70.001298 80.004007 90.011782 100.019958 115.003857 130.016288 150.002027 175.00445 200.016637 250.006587 300.00168 370.028476 430.011768 460.027163 500</nits>
+            <alpha>0.9359 0.9299 0.9137 0.9 0.8889 0.885 0.879 0.8569 0.8369 0.8179 0.7999 0.779 0.762796 0.743926 0.726289 0.715 0.69 0.6699 0.65 0.634 0.61299 0.5889 0.56 0.535 0.5 0.47 0.4179 0.365 0.3 0.255 0.232 0.2139</alpha>
+        </feature>
+
+        <feature name="LocalHdr" enable="1">
+            <support10bit>enable</support10bit>
+        </feature>
+
+        <feature name="OplusDEE" enable="1">
+            <DC>enable</DC>
+            <globalSVI>enable</globalSVI>
+            <application name="com.oneplus.gallery">
+                <scene type="Application">
+                    <action>
+                        <mode>SVI</mode>
+                    </action>
+                </scene>
+            </application>
+            <application name="com.heytap.yoli">
+                <scene type="Application">
+                    <action>
+                        <mode>SVI</mode>
+                    </action>
+                </scene>
+            </application>
+            <application name="com.coloros.video">
+                <scene type="Application">
+                    <action>
+                        <mode>SVI</mode>
+                    </action>
+                </scene>
+            </application>
+            <application name="com.coloros.gallery3d">
+                <scene type="Application">
+                    <action>
+                        <mode>SVI</mode>
+                    </action>
+                </scene>
+            </application>
+            <application name="com.oplus.camera">
+                <scene type="Application">
+                    <action>
+                        <mode>SVI</mode>
+                    </action>
+                </scene>
+            </application>
+        </feature>
+
+        <feature name="osie" enable="0"/>
+
+        <feature name="DispKeventThread" enable="1"/>
+
+        <feature name="hecate" enable="1"/>
+
+        <feature name="PartialUpdate" enable="1"/>
+
+    </features>
+</filter-conf>

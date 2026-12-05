@@ -1,0 +1,18 @@
+devices/RE5C84L1/
+
+1. Boot images (ksu_bootimg_file):
+*boot_ksu.img → KernelSU patched boot image (root with KernelSU)
+
+*boot_custom.img → Custom boot image (user-modified)
+
+*boot_noksu.img → Non-KernelSU boot image (without root)
+
+2. DTBO images (dtbo_file):
+*dtbo_ksu.img → DTBO with KernelSU support
+
+*dtbo_custom.img → Custom DTBO
+
+*dtbo_noksu.img → Non-KernelSU DTBO
+
+3. Vendor Boot (vendor_boot_file):
+vendor_boot.img → Vendor boot partition

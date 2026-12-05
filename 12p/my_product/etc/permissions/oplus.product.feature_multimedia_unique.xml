@@ -1,0 +1,47 @@
+<oplus-config>
+    <oplus-feature name="oplus.software.display.cinema_mode_support" />
+    <oplus-feature name="oplus.software.display.colorful_mode_support" />
+    <oplus-feature name="oplus.software.display.colormode_support" />
+    <oplus-feature name="oplus.software.display.screen_gloablehbm_support" />
+    <oplus-feature name="oplus.software.display.aod_support" />
+    <oplus-feature name="oplus.software.display.multibits_dimming_support" />
+    <oplus-feature name="oplus.software.display.aod_prevent_burn_support" />
+    <oplus-feature name="oplus.software.display.brightness_mode_automatic" />
+    <oplus-feature name="oplus.software.display.fingerprint_disable_dimlayer" />
+    <oplus-feature name="oplus.software.display.screen_heteromorphism" />
+    <oplus-feature name="oplus.software.display.autobrightctl_animation_support" />
+    <oplus-feature name="oplus.software.display.autolight_psensor_notsupport" />
+    <oplus-feature name="oplus.software.display.dynamic_fps_switch" />
+    <oplus-feature name="oplus.software.display.colormode_calibrate_support" />
+    <!-- LiAn@PSW.MultiMedia.Display.Service,2020/08/12,remove HDR Feature  -->
+    <!--<oplus-feature name="oplus.software.display.hdr_enhance_brightness_support" />-->
+    <!--<oplus-feature name="oplus.software.display.resolution_switch_support" />-->
+    <!-- nigaopeng@MM.MEDIASERVER.IMAGE, 2020/06/15, Add for heif capture feature start -->
+    <oplus-feature name="oplus.software.camera.heic_support" />
+    <!-- end -->
+    <!-- zhanghua2@MULTIMEDIA, 2021/12/15, Add for OHA -->
+    <oplus-feature name="oplus.software.display.oha_support"/>
+    <!-- end -->
+    <oplus-feature name="oplus.software.display.multi_device_decrease_refresh_rate"/>
+    <oplus-feature name="oplus.software.display.refreshrate_default_smart"/>
+    <!-- luzhe@Multimedia.AUDIO.FEATURE, 2023/8/29,Add for corloros audio route strategy -->
+    <oplus-feature name="oplus.software.audio.route_strategy"/>
+
+    <oplus-feature name="oplus.software.display.reduce_brightness_rm"/>
+    <oplus-feature name="oplus.software.display.reduce_brightness_rm_manual"/>
+    <oplus-feature name="oplus.software.display.rgb_ball_support"/>
+    <oplus-feature name="oplus.software.display.enhance_brightness_with_uidimming" />
+    <oplus-feature name="oplus.software.display.brightness_memory_rm"/>
+    <!-- Xiaozhenyu@MULTIMEDIA.VIBRATE, 2023/09/21, Add for FourD Vibrate feature start -->
+    <oplus-feature name="oplus.software.haptic_vibrator_v1.support"/>
+    <oplus-feature name="oplus.software.haptic_vibrator_v2.support"/>
+    <!-- Xiaozhenyu@MULTIMEDIA.VIBRATE, 2023/09/21, Add for FourD Vibrate feature end-->
+
+    <!-- OPLUS_FEATURE_DISPLAY -->
+    <!-- Add for config hw rc feature -->
+    <oplus-feature name="oplus.software.display.enable_hardware_roundcorner"/>
+    <oplus-feature name="oplus.software.display.origin_roundcorner_support" />
+    <!-- OPLUS_FEATURE_DISPLAY END -->
+    <!-- LiYang@MULTIMEDIA.AUDIOSERVER.BASE, 2024/01/16, add for multi-application volume adjustment -->
+    <oplus-feature name="oplus.software.multi_app.volume.adjust.support"/>
+</oplus-config>

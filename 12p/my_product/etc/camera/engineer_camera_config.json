@@ -1,0 +1,1647 @@
+[
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.platform.mtk.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.focus.motor.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.zoom.loop.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.portrait.autoaging.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.first.rear.fullsize.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.second.rear.fullsize.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.second.back.camera.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.third.rear.camera.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.fourth.rear.camera.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.second.front.camera.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.camera.type.list",
+        "Value": "0,1,2,6"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sensor.check.physical.camera.type.list",
+        "Value": "0,1,2,6"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.rear.single.flash.light.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.flash.light.calibrate.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.second.rear.flash.light.calibrate.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.ois.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.rear.ois_still.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.rear.ois_vibrate.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.rear.ois_sr.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.third.rear.camera.ois.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.third.rear.ois_still.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.third.rear.ois_vibrate.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.third.rear.ois_sr.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.eis.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.tof.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.tof.depth.calibrate.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.tof.calibrate.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.tof.verificate.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.dual.calibrate.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.dual.verificate.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.flash.light.front.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.arcsoft.slant.vertical.algo.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.arcsoft.autotest.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.arcsoft.triple.single.cal.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.arcsoft.triple.single.ver.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.arcsoft.dual.cal.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.arcsoft.dual.ver.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.dualcam.calibrate.rear.tele.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.arcsoft.triple.cal.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.arcsoft.triple.ver.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.new.triple.calibrate.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.new.triple.verificate.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.laser.focus.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.pdaf.calibrate.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.ae.sync.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.microscope.autotest.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.microscope.particle.detect.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.microscope.test.plan.preview.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.microscope.test.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.rear.microscope.flash.light.calibrate.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.microscope.whiteboard.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.portrait.bokeh.test.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.camera.awb.calibration.test.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.dual.calibrate.aftersale.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.dual.physicalid.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.arcsoft.dual.calibrate.aftersale.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.front.dualcam.calibrate.aftersale.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.triple.calibrate.aftersale.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.front.dualcam.calibrate.aftersale.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.efficiency.triple.calibrate.aftersale.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.efficiency.triple.calibrate.aftersale.extention.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.explorercamera.blurred.screen.detect.support",
+        "Type": "byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sensorname.information.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.serial.number.information.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.first.rear.serial.number.information.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.second.rear.serial.number.information.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.third.rear.serial.number.information.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.first.front.serial.number.information.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.rear.camera.info.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.first.rear.sensorname.information",
+        "Type": "String",
+        "Count": "1",
+        "Value": "imx966_7"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.second.rear.camera.info.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.second.rear.sensorname.information",
+        "Type": "String",
+        "Count": "1",
+        "Value": "imx581_239"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.third.rear.camera.info.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.third.rear.sensorname.information",
+        "Type": "String",
+        "Count": "1",
+        "Value": "ov64b40_tele_462"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.front.camera.info.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.first.front.sensorname.information",
+        "Type": "String",
+        "Count": "1",
+        "Value": "imx615"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.rear.eeprom.checksum.support",
+        "Type": "byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.rear.eeprom.checksum.items.address",
+        "Value": "0x0000,0x0011,0x0020,0x0031,0x0044,0x0055,0x0060,0x0065,0x006C,0x0071,0x0090,0x0099,0x00B0,0x00C8,0x00D0,0x0527,0x0606,0x097B,0x0A00,0x0A61,0x0A70,0x0DE5,0x0DF0,0x0E51,0x1250,0x15C5,0x15D0,0x1631,0x1640,0x19B5,0x19C0,0x1A21,0x1A30,0x1DA5,0x1DB0,0x1E11,0x1E16,0x1E1F,0x1E30,0x2A31,0x39B0,0x3A77,0x3A80,0x3B47,0x3D9A,0x3E61,0x3E6A,0x3F31,0x3F37,0x3FFE,0x7000,0x7125"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.second.rear.eeprom.checksum.support",
+        "Type": "byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.second.rear.eeprom.checksum.items.address",
+        "Value": "0x0000,0x0010,0x0020,0x0031,0x0044,0x0055,0x0060,0x0065,0x006C,0x0071,0x0090,0x0099,0x00B0,0x00C2,0x00D0,0x0527,0x0600,0x097B,0x0A00,0x0A67,0x2220,0x23A1,0x23C0,0x3132"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.third.rear.eeprom.checksum.support",
+        "Type": "byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.third.rear.eeprom.checksum.items.address",
+        "Value": "0x0000,0x0011,0x0020,0x0031,0x0044,0x0055,0x0060,0x0065,0x006C,0x0071,0x0090,0x009B,0x00B0,0x00C2,0x00D0,0x0527,0x0600,0x097B,0x0A00,0x0A67,0x1900,0x1BDD,0x1BDE,0x1CA5,0x3900,0x392B,0x3A00,0x3B21"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.front.eeprom.checksum.support",
+        "Type": "byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.front.eeprom.checksum.items.address",
+        "Value": "0x0000,0x0010,0x0020,0x0031,0x0044,0x0055,0x0060,0x0065,0x006C,0x0071,0x00B0,0x00C2,0x00D0,0x0527,0x0E20,0x0F25,0x1000,0x1619"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.first.rear.fullsize",
+        "Type": "Int32",
+        "Count": "2",
+        "Value": "8192x6144"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.second.rear.fullsize",
+        "Type": "Int32",
+        "Count": "2",
+        "Value": "8192x6144"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.not.explorer.item.in.high.temp.aging",
+        "Value": "400002,400003,400005,400006,400008,400009,400011,400012,400014,400015,400017,400018,400020,400021,400023,400024,400026,400027,400029,400030,400031"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.explorer.in.high.temp.aging.no.preview",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.explorer.one.setting.mipi",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.camera.mipi.traverse.support",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.rear.ois_still.check_center_support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.rear.ois_still.check_center_thresh",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "5"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.ois.sr.thresh",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "20"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.rear.ois.center.point.thresh",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "10000"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.third.rear.ois.center.point.thresh",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "10000"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.ois.vibrate.calibrate.gain.range",
+        "Value": "8000,14000,8000,14000"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.main.ois.vibrate.calibrate.golden.vcm.gain",
+        "Value": "11900,11450"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.ois.vibrate.calibrate.gain.step",
+        "Value": "300"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.tele.ois.sr.thresh",
+        "Value": "20"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.tele.ois.vibrate.calibrate.gain.range",
+        "Value": "6000,11000,3250,8000"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.tele.ois.vibrate.calibrate.gain.step",
+        "Value": "300"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.dual.physicalid.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.improved.dual.calibrate.algo.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.calibrate.auto.capture.when.focused.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.calibrate.two.angles.capture.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.calibrate.save.raw.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.calibration.first.front.size",
+        "Type": "Int32",
+        "Count": "2",
+        "Value": "2304x1728"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.calibration.second.front.size",
+        "Type": "Int32",
+        "Count": "2",
+        "Value": "3264x2448"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.calibration.rear.size",
+        "Type": "Int32",
+        "Count": "2",
+        "Value": "4096x3072"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.calibrate.second.rear.size",
+        "Type": "Int32",
+        "Count": "2",
+        "Value": "3264x2448"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.calibration.rear_2nd.size",
+        "Type": "Int32",
+        "Count": "2",
+        "Value": "4080x3072"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.calibrate.second.rear_2nd.size",
+        "Type": "Int32",
+        "Count": "2",
+        "Value": "3328x2496"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.calibrate.third.rear.size",
+        "Type": "Int32",
+        "Count": "2",
+        "Value": "3264x2448"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.calibration.secondsupply.sensorname",
+        "Type": "String",
+        "Count": "1",
+        "Value": "imx966_7"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.ae.sync.rear.size",
+        "Type": "Int32",
+        "Count": "2",
+        "Value": "4096x3072"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.ae.sync.second.rear.size",
+        "Type": "Int32",
+        "Count": "2",
+        "Value": "3264x2448"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.ae.sync.rear_2nd.size",
+        "Type": "Int32",
+        "Count": "2",
+        "Value": "4624x3472"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.ae.sync.second.rear_2nd.size",
+        "Type": "Int32",
+        "Count": "2",
+        "Value": "4624x3472"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.ae.sync.third.rear.size",
+        "Type": "Int32",
+        "Count": "2",
+        "Value": "3264x2448"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.ae.sync.rear.exposuretime",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "16000000"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.ae.sync.second.rear.exposuretime",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "24000000"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.ae.sync.third.rear.exposuretime",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "29000000"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.microscope.autotest.flash.light.calibrate.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.microscope.autotest.whiteboard.test.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.microscope.maskSize",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "5"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.microscope.minBlackAreaNum",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "30"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.microscope.minBlackBlockNum",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "20"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.microscope.minBlackBlockSize",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "3800"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.microscope.maxBlackBlockSize",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "4800"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.aftersale.rear.dual.calibration.use.goldenbin",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.rear.dual.calibrate.write.eeprom.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.second.rear.need.distortion",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.new.sfr.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.demosaic.method.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.debugmode",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.rear.far.sfr.roi.count",
+        "Value": "19"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.rear.far.roi.width",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "60"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.rear.far.roi.height",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "60"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.rear.far.fieldspec",
+        "Value": " 53, 53, 40,40,40,40,40,40,40,40,40,40,40,40,22,22,22,22,22,22,22,22,20,20,20,20,20,20,20,20,10,10,10,10,10,10,10,10 "
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.rear.far.spatialfrequency",
+        "Type": "Float",
+        "Count": "1",
+        "Value": "4.0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.rear.near.sfr.roi.count",
+        "Value": "19"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.rear.near.roi.width",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "60"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.rear.near.roi.height",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "60"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.rear.near.fieldspec",
+        "Value": " 45, 45, 10,10,10,10,10,10,10,10,10,10,10,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 "
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.rear.near.spatialfrequency",
+        "Type": "Float",
+        "Count": "1",
+        "Value": "4.0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.rear.boxnum",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "2"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.rear.binarythreshold",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "50"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.second.rear.far.sfr.roi.count",
+        "Value": "19"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.second.rear.far.roi.width",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "50"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.second.rear.far.roi.height",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "50"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.second.rear.far.fieldspec",
+        "Value": " 35, 35, 20,20,20,20,20,20,20,20,20,20,20,20,0,0,0,0,0,0,0,0,15,15,15,15,15,15,15,15,0,0,0,0,0,0,0,0 "
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.second.rear.far.spatialfrequency",
+        "Type": "Float",
+        "Count": "1",
+        "Value": "4.0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.second.rear.near.sfr.roi.count",
+        "Value": "19"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.second.rear.near.roi.width",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "50"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.second.rear.near.roi.height",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "50"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.second.rear.near.fieldspec",
+        "Value": " 35, 35, 20,20,20,20,20,20,20,20,20,20,20,20,0,0,0,0,0,0,0,0,15,15,15,15,15,15,15,15,0,0,0,0,0,0,0,0 "
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.second.rear.near.spatialfrequency",
+        "Type": "Float",
+        "Count": "1",
+        "Value": "4.0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.second.rear.boxnum",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "2"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.second.rear.binarythreshold",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "50"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.third.rear.far.sfr.roi.count",
+        "Value": "19"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.third.rear.far.roi.width",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "30"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.third.rear.far.roi.height",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "30"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.third.rear.far.fieldspec",
+        "Value": " 40, 40, 33,33,33,33,33,33,33,33,33,33,33,33,28,28,28,28,28,28,28,28,20,20,20,20,20,20,20,20,15,15,15,15,15,15,15,15 "
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.third.rear.far.spatialfrequency",
+        "Type": "Float",
+        "Count": "1",
+        "Value": "4.0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.third.rear.near.sfr.roi.count",
+        "Value": "19"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.third.rear.near.roi.width",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "30"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.third.rear.near.roi.height",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "30"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.third.rear.near.fieldspec",
+        "Value": " 45, 45, 40,40,40,40,40,40,40,40,40,40,40,40,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 "
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.third.rear.near.spatialfrequency",
+        "Type": "Float",
+        "Count": "1",
+        "Value": "4.0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.third.rear.boxnum",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "2"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.third.rear.binarythreshold",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "75"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.fourth.rear.sfr.far.roi.count",
+        "Value": "19"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.fourth.rear.far.roi.width",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "40"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.fourth.rear.far.roi.height",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "40"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.fourth.rear.far.fieldspec",
+        "Value": " 10, 10, 10, 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10 "
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.fourth.rear.far.spatialfrequency",
+        "Type": "Float",
+        "Count": "1",
+        "Value": "4.0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.fourth.rear.sfr.near.roi.count",
+        "Value": "19"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.fourth.rear.near.roi.width",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "40"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.fourth.rear.near.roi.height",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "40"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.fourth.rear.near.fieldspec",
+        "Value": " 10, 10, 10, 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10 "
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.fourth.rear.near.spatialfrequency",
+        "Type": "Float",
+        "Count": "1",
+        "Value": "4.0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.fourth.rear.boxnum",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "2"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.fourth.rear.binarythreshold",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "75"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.front.far.sfr.roi.count",
+        "Value": "19"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.front.far.roi.width",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "30"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.front.far.roi.height",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "30"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.front.far.fieldspec",
+        "Value": " 35, 35, 20, 20,20,20,20,20,20,20,20,20,20,20,15,15,15,15,15,15,15,15,10,10,10,10,10,10,10,10,0,0,0,0,0,0,0,0 "
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.front.far.spatialfrequency",
+        "Type": "Float",
+        "Count": "1",
+        "Value": "2.273"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.front.mid.fieldspec",
+        "Value": "  35, 35, 20, 20,20,20,20,20,20,20,20,20,20,20,15,15,15,15,15,15,15,15,10,10,10,10,10,10,10,10,0,0,0,0,0,0,0,0 "
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.front.mid.spatialfrequency",
+        "Type": "Float",
+        "Count": "1",
+        "Value": "2.84"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.front.near.sfr.roi.count",
+        "Value": "19"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.front.near.roi.width",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "40"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.front.near.roi.height",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "40"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.front.near.fieldspec",
+        "Value": "  35, 35, 20, 20,20,20,20,20,20,20,20,20,20,20,15,15,15,15,15,15,15,15,10,10,10,10,10,10,10,10,0,0,0,0,0,0,0,0 "
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.front.near.spatialfrequency",
+        "Type": "Float",
+        "Count": "1",
+        "Value": "4.0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.front.boxnum",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "2"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.front.binarythreshold",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "40"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.second.front.far.sfr.roi.count",
+        "Value": "19"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.second.front.far.roi.width",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "40"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.second.front.far.roi.height",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "40"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.second.front.far.fieldspec",
+        "Value": " 10, 10, 10, 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10 "
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.second.front.far.spatialfrequency",
+        "Type": "Float",
+        "Count": "1",
+        "Value": "4.0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.second.front.near.sfr.roi.count",
+        "Value": "19"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.second.front.near.roi.width",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "40"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.second.front.near.roi.height",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "40"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.second.front.near.fieldspec",
+        "Value": " 10, 10, 10, 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10 "
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.second.front.near.spatialfrequency",
+        "Type": "Float",
+        "Count": "1",
+        "Value": "4.0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.second.front.boxnum",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "2"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.sfr.second.front.binarythreshold",
+        "Type": "Int32",
+        "Count": "1",
+        "Value": "50"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.its.flash.algo.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.its.sfr.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.its.camera.multi.whiteboard.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.its.whiteboard.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.its.ois.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.main.ois.vibrate.calibration.its.preview.size",
+        "Type": "Int32",
+        "Count": "2",
+        "Value": "4096x3072"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.tele.ois.vibrate.calibration.its.preview.size",
+        "Type": "Int32",
+        "Count": "2",
+        "Value": "4624x2600"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.efficiency.triple.calibration.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.efficiency.triple.verificate.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.its.efficiency.triple.calibration.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.its.efficiency.triple.verificate.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.camera.multi.darknoise.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.camera.darknoise.fpn.algo.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.camera.darknoise.dsnu.algo.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.camera.darknoise.dpc.algo.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.camera.darknoise.tn.algo.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.camera.darknoise.n78.support",
+        "Type": "Byte",
+        "Count": "1",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.explorercamera.producttest.support",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.explorercamera.front.bypass.mipi.sensormode",
+        "Value": "1,2,3"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.explorercamera.rear.bypass.mipi.sensormode",
+        "Value": "1,2,3,4,5,6,7,8"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.explorercamera.second.rear.bypass.mipi.sensormode",
+        "Value": "1,2,3"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.explorercamera.third.rear.bypass.mipi.sensormode",
+        "Value": "1,2,3,4,5,6,7,8,9,10,11"
+    },
+    
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.explorercamera.mipi.rear.notbypass.support",
+        "Value": "0"
+    },
+    
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.explorercamera.mipi.second.rear.notbypass.support",
+        "Value": "0"
+    },
+    
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.explorercamera.mipi.third.rear.notbypass.support",
+        "Value": "0"
+    },
+    
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.explorercamera.mipi.front.notbypass.support",
+        "Value": "0"
+    },
+    
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.explorercamera.mipi.second.front.notbypass.support",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.antiinterference.support",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.antiinterference.front.mipi.sensormode",
+        "Value": "0,1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.antiinterference.rear.mipi.sensormode",
+        "Value": "0,1,5,7"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.antiinterference.second.rear.mipi.sensormode",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.antiinterference.third.rear.mipi.sensormode",
+        "Value": "0,1,5,7"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.antiinterference.powerdefault",
+        "Value": "4,5,0,2600,4,12,0,2600,4,1,2,2600,4,2,5,2600,4,4,2,2600,4,7,2,2600,4,38,5,2600,5,5,0,2600,5,28,0,2600,5,1,2,2600,5,3,2,2600,5,7,5,2600,5,66,5,2600,5,40,2,2600,5,77,7,2600,5,79,0,2600,5,78,2,2600"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.antiinterference.bandselect.default",
+        "Value": "N77,N78"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.antiinterference.durationtime",
+        "Value": "3000"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.antiinterference.first.front.camera.txparam.default",
+        "Value": "5,78,10,0,2600,1,1,1,20000,5,77,10,0,2600,1,1,1,20000,5,78,8,0,2600,1,1,1,20000,5,78,5,0,2600,1,1,1,20000"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.antiinterference.second.front.camera.txparam.default",
+        "Value": ""
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.antiinterference.first.rear.camera.txparam.default",
+        "Value": "5,78,10,0,2600,1,1,1,20000,5,77,10,0,2600,1,1,1,20000,5,78,8,0,2600,1,1,1,20000,5,78,5,0,2600,1,1,1,20000"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.antiinterference.second.rear.camera.txparam.default",
+        "Value": "5,78,10,0,2600,1,1,1,20000,5,77,10,0,2600,1,1,1,20000,5,78,8,0,2600,1,1,1,20000,5,78,5,0,2600,1,1,1,20000"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.antiinterference.third.rear.camera.txparam.default",
+        "Value": "5,78,10,0,2600,1,1,1,20000,5,77,10,0,2600,1,1,1,20000,5,78,8,0,2600,1,1,1,20000,5,78,5,0,2600,1,1,1,20000"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.cellular.wifi.antiinterference.support",
+        "Value": "1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.wifi.antiinterference.front.mipi.sensormode",
+        "Value": "0,1"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.wifi.antiinterference.rear.mipi.sensormode",
+        "Value": "0,1,5,7"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.wifi.antiinterference.second.rear.mipi.sensormode",
+        "Value": "0"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.wifi.antiinterference.third.rear.mipi.sensormode",
+        "Value": "0,1,5,7"
+    },
+
+    {
+        "VendorTag": "com.oplus.engineercamera.configure.antiinterference.wifi.powerdefault",
+        "Value": "2412,21,2447,21,2467,21,5240,21,5745,21,5825,21"
+    }
+]
+
