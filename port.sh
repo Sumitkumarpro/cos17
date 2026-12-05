@@ -698,7 +698,7 @@ if [[ $port_android_version -ge 16 ]];then
 fi
 
 #Oneplus 15 Modify system launcher to fix home screen setting (putting previous version)
-cp -rf devices/common/OplusLauncher.apk build/portrom/images/system_ext/priv-app/OplusLauncher/
+#cp -rf devices/common/OplusLauncher.apk build/portrom/images/system_ext/priv-app/OplusLauncher/
 
 targetOplusLauncher=$(find build/portrom/images/ -name "OplusLauncher.apk")
 
