@@ -859,10 +859,10 @@ cp -rf build/baserom/images/my_product/etc/fusionlight_profile build/portrom/ima
 cp -rf 12p/system/etc/audio_effects.xml build/portrom/images/system/system/etc/
 
 #Add Stock camera + Beauty Filter
-rm -rf build/portrom/images/my_product/app/OplusCamera
-cp -rf build/baserom/images/my_product/app/OplusCamera build/portrom/images/my_product/app/
-rm -rf build/portrom/images/my_product/etc/camera
-cp -rf build/baserom/images/my_product/etc/camera build/portrom/images/my_product/etc/
+#rm -rf build/portrom/images/my_product/app/OplusCamera
+#cp -rf build/baserom/images/my_product/app/OplusCamera build/portrom/images/my_product/app/
+#rm -rf build/portrom/images/my_product/etc/camera
+#cp -rf build/baserom/images/my_product/etc/camera build/portrom/images/my_product/etc/
 #New
 #cp -rf 12p/my_product/etc/camera/engineer_camera_config.json build/portrom/images/my_product/etc/camera/
 
