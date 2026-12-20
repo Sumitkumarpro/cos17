@@ -493,6 +493,7 @@ done
 # OOS 16 mixed port
 if [[ -n $vendor_cpu_abilist32 ]] ;then
     sed -i "/ro.zygote=zygote64/d" build/portrom/images/my_manifest/build.prop
+    
 {
     echo "ro.vendor.product.cpu.abilist32="
     echo "ro.vendor.product.cpu.abilist=arm64-v8a"
@@ -515,9 +516,6 @@ port_vndk=$(find build/portrom/images/system_ext/apex -type f -name "com.android
 if [ ! -f "${port_vndk}" ]; then
     yellow "target apex is missing, copying from baserom"
     cp -rf "${base_vndk}" "build/portrom/images/system_ext/apex/"
-    
-    mkdir -p build/portrom/images/vendor/apex/
-    cp -rf "${base_vndk}" "build/portrom/images/vendor/apex/"
 fi
 for prop in $(find build/portrom/images -name "build.prop");do 
     sed -i "s/ro.build.version.security_patch=.*/ro.build.version.security_patch=${portrom_version_security_patch}/g" $prop
