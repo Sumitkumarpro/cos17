@@ -1330,7 +1330,7 @@ if [[ $regionmark == "CN" ]];then
     cp -rfv build/baserom/images/my_product/etc/vibrator build/portrom/images/my_product/etc/
 fi
 
- echo "import /mnt/vendor/my_product/etc/splus/build.prop" >> build/portrom/images/my_product/build.prop
+echo "import /mnt/vendor/my_product/etc/splus/build.prop" >> build/portrom/images/my_product/build.prop
 
 blue "Adding Sumit.prop system"
 sed -i -e '$a\'$'\n''persist.sys.disable_rescue=true' build/portrom/images/system/system/build.prop
@@ -1369,6 +1369,58 @@ if [ -n "$atfwd_policy_file" ]; then
 else
   blue "❌ No atfwd@2.0.policy found."
 fi
+
+if [[ ${port_android_version} == 17 ]]; then
+    blue "Android 17 compatibility fixes (Commit 1)"
+    mkdir -p build/diagnostics/a17-compat/originals
+
+    # qspm seccomp: allow renameat2
+    qspm_policy="build/portrom/images/vendor/etc/seccomp_policy/qspm.policy"
+    if [[ -f "${qspm_policy}" ]]; then
+        [[ -f build/diagnostics/a17-compat/originals/qspm.policy ]] || cp -p "${qspm_policy}" build/diagnostics/a17-compat/originals/qspm.policy
+        if ! grep -qxF "renameat2: 1" "${qspm_policy}"; then
+            if grep -qxF "renameat: 1" "${qspm_policy}"; then
+                sed -i '/^renameat: 1$/a renameat2: 1' "${qspm_policy}"
+            else
+                echo "renameat2: 1" >> "${qspm_policy}"
+            fi
+        fi
+        [[ $(grep -cFx "renameat2: 1" "${qspm_policy}") -eq 1 ]] || { error "Invalid renameat2 rule count in qspm.policy"; exit 1; }
+        green "qspm allows renameat2"
+    else
+        yellow "qspm.policy not found; skipping qspm fix"
+    fi
+
+    # Wi-Fi RRO: set config_wifiChannelUtilizationOverrideEnabled=true
+    #wifi_rro="build/portrom/images/system_ext/overlay/OplusWifiResource.apk"
+    #framework_res="build/portrom/images/system/system/framework/framework-res.apk"
+    #oplus_framework_res="build/portrom/images/system_ext/framework/oplus-framework-res.apk"
+    #if [[ -f "${wifi_rro}" ]] && [[ -f "${framework_res}" ]] && [[ -f "${oplus_framework_res}" ]]; then
+    #    [[ -f build/diagnostics/a17-compat/originals/OplusWifiResource.apk ]] || cp -p "${wifi_rro}" build/diagnostics/a17-compat/originals/OplusWifiResource.apk
+    #    if otatools/bin/aapt2 dump resources "${wifi_rro}" 2>/dev/null | awk '/bool\/config_wifiChannelUtilizationOverrideEnabled/{seen=1;next} seen && /^[[:space:]]*resource /{exit} seen && /^[[:space:]]*\(\)[[:space:]]+true[[:space:]]*$/{found=1;exit} END{exit(found?0:1)}'; then
+    #        blue "OplusWifiResource.apk already compatible"
+    #    else
+    #        a17_tmp=$(mktemp -d "${TMPDIR:-tmp}/a17-wifi.XXXXXX")
+    #        mkdir -p "${a17_tmp}/framework"
+    #        java -jar bin/apktool/apktool.jar if -p "${a17_tmp}/framework" "${framework_res}" || { error "Failed to install framework-res"; exit 1; }
+    #        java -jar bin/apktool/apktool.jar if -p "${a17_tmp}/framework" "${oplus_framework_res}" || { error "Failed to install oplus-framework-res"; exit 1; }
+    #        java -jar bin/apktool/apktool.jar d -f -p "${a17_tmp}/framework" -o "${a17_tmp}/OplusWifiResource" "${wifi_rro}" || { error "Failed to decode OplusWifiResource"; exit 1; }
+    #        bool_file=$(grep -R -l --include="bools.xml" "config_wifiChannelUtilizationOverrideEnabled" "${a17_tmp}/OplusWifiResource/res" 2>/dev/null | head -n 1)
+    #        [[ -n "${bool_file}" ]] || { error "RRO bool not found"; exit 1; }
+    #        sed -E -i 's#(<bool[[:space:]]+name="config_wifiChannelUtilizationOverrideEnabled">)[^<]*(</bool>)#\1true\2#' "${bool_file}"
+    #        grep -Eq '<bool[[:space:]]+name="config_wifiChannelUtilizationOverrideEnabled">true</bool>' "${bool_file}" || { error "Failed to set Wi-Fi bool"; exit 1; }
+    #        java -jar bin/apktool/apktool.jar b -f -p "${a17_tmp}/framework" -o "${a17_tmp}/OplusWifiResource-unsigned.apk" "${a17_tmp}/OplusWifiResource" || { error "Failed to rebuild OplusWifiResource"; exit 1; }
+    #        otatools/bin/apksigner sign --in "${a17_tmp}/OplusWifiResource-unsigned.apk" --out "${a17_tmp}/OplusWifiResource-signed.apk" --key otatools/key/testkey.pk8 --cert otatools/key/testkey.x509.pem --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true || { error "Failed to sign OplusWifiResource"; exit 1; }
+    #        otatools/bin/apksigner verify --verbose "${a17_tmp}/OplusWifiResource-signed.apk" || { error "Signature verification failed"; exit 1; }
+    #        cp -p "${a17_tmp}/OplusWifiResource-signed.apk" "${wifi_rro}"
+    #        green "OplusWifiResource.apk rebuilt and signed"
+    #        rm -rf "${a17_tmp}"
+    #    fi
+    #else
+    #    yellow "Missing RRO or framework resources; skipping Wi-Fi RRO fix"
+    #fi
+fi
+
 
 #super_computing=$(find build/portrom/images/my_product -name "string_super_computing*")
 #if [[ ! -f $super_computing ]];then
