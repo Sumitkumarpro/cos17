@@ -3,7 +3,6 @@
 # Define color output function
 error() {
     if [ "$#" -eq 2 ]; then
-        
         if [[ "$LANG" == zh_CN* ]]; then
             echo -e \[$(date +%m%d-%T)\] "\033[1;31m"$1"\033[0m"
         elif [[ "$LANG" == en* ]]; then
@@ -20,7 +19,6 @@ error() {
 
 yellow() {
     if [ "$#" -eq 2 ]; then
-        
         if [[ "$LANG" == zh_CN* ]]; then
             echo -e \[$(date +%m%d-%T)\] "\033[1;33m"$1"\033[0m"
         elif [[ "$LANG" == en* ]]; then
@@ -37,7 +35,6 @@ yellow() {
 
 blue() {
     if [ "$#" -eq 2 ]; then
-        
         if [[ "$LANG" == zh_CN* ]]; then
             echo -e \[$(date +%m%d-%T)\] "\033[1;34m"$1"\033[0m"
         elif [[ "$LANG" == en* ]]; then
@@ -68,7 +65,7 @@ green() {
     fi
 }
 
-#Check for the existence of the requirements command, proceed if it exists, or abort otherwise.
+# Check for the existence of the requirements command, proceed if it exists, or abort otherwise.
 exists() {
     command -v "$1" > /dev/null 2>&1
 }
@@ -163,29 +160,14 @@ patch_smali() {
     else
         error "Failed to find $1,please check it manually".
     fi
-
 }
 
-#check if a property is available
+# Check if a property is available
 is_property_exists () {
     if [ $(grep -c "$1" "$2") -ne 0 ]; then
         return 0
     else
         return 1
-    fi
-}
-
-disable_avb_verify() {
-    fstab=$1
-    blue "Disabling avb_verify: $fstab"
-    if [[ ! -f $fstab ]]; then
-        yellow "$fstab not found, please check it manually"
-    else
-        sed -i "s/,avb_keys=.*avbpubkey//g" $fstab
-        sed -i "s/,avb=vbmeta_system//g" $fstab
-        sed -i "s/,avb=vbmeta_vendor//g" $fstab
-        sed -i "s/,avb=vbmeta//g" $fstab
-        sed -i "s/,avb//g" $fstab
     fi
 }
 
@@ -230,6 +212,7 @@ disable_avb_verify() {
         blue "AVB 验证禁用完成" "AVB verification disabled successfully"
     fi
 }
+
 spoof_bootimg() {
     bootimg=$1
     mkdir -p ${work_dir}/tmp/boot_official
@@ -241,7 +224,6 @@ spoof_bootimg() {
     popd
     cp ${work_dir}/tmp/boot_official/new-boot.img $bootimg
 }
-
 
 patch_kernel_to_bootimg() {
     kernel_file=$1
@@ -266,23 +248,6 @@ patch_kernel_to_bootimg() {
     cd ramdisk
     EXTRACT_UNSAFE_SYMLINKS=1 cpio -d -F ../ramdisk.cpio -i
     disable_avb_verify ${work_dir}/tmp/boot/
-    # #添加erofs文件系统fstab
-    # if [[ ${pack_type} == "EROFS" ]];then
-    #     blue "检查 ramdisk fstab.qcom是否需要添加erofs挂载点" "Check if ramdisk fstab.qcom needs to add erofs mount point."
-    #     if ! grep -q "erofs" ${work_dir}/tmp/boot/ramdisk/fstab.qcom ; then
-    #             for pname in ${super_list}; do
-    #                 sed -i "/\/${pname}[[:space:]]\+ext4/{p;s/ext4/erofs/;s/ro,barrier=1,discard/ro/;}" ${work_dir}/tmp/boot/ramdisk/fstab.qcom
-    #                 added_line=$(sed -n "/\/${pname}[[:space:]]\+erofs/p" ${work_dir}/tmp/boot/ramdisk/fstab.qcom)
-    
-    #                 if [ -n "$added_line" ]; then
-    #                     yellow "添加${pname}成功" "Adding erofs mount point [$pname]"
-    #                 else
-    #                     error "添加失败，请检查" "Adding faild, please check."
-    #                     exit 1 
-    #                 fi
-    #             done
-    #       fi
-    #   fi
     fi
     cp -f $kernel_file ${work_dir}/tmp/boot/kernel
     cp -f $dtb_file ${work_dir}/tmp/boot/dtb
@@ -332,7 +297,6 @@ patch_kernel() {
         exit 1
     fi
 
-    # 处理 ramdisk.cpio（如果存在）
     if [ -f ramdisk.cpio ]; then
         local comp
         comp=$(magiskboot decompress ramdisk.cpio | grep -v 'raw' | sed -n 's;.*\[\(.*\)\];\1;p')
@@ -468,14 +432,11 @@ patch_kernel() {
             error "重打包 vendor_boot.img 失败"
             exit 1
         fi
-
-        #rm -rf vendor_tmp
     else
         blue "未检测到 vendor_boot.img 仅处理 boot.img"
     fi
 
     cd "${work_dir}" || exit 1
-    #rm -rf "${tmp_dir}"
     blue "patch_kernel() 处理完成" "patching done"
 }
 
@@ -486,8 +447,8 @@ add_feature() {
     feature_node=$(xmlstarlet sel -t -m "/*/*" -v "name()" -n "$file" | head -n 1)
     found=0
     for xml in $(find build/portrom/images/my_product/etc/ -type f -name "*.xml");do
-        if  grep -nq "$feature" $xml ; then
-        blue "功能${feature}已存在，跳过" "Feature $feature already exists, skipping..."
+        if grep -nq "$feature" $xml ; then
+            blue "功能${feature}已存在，跳过" "Feature $feature already exists, skipping..."
             found=1
         fi
     done
@@ -499,7 +460,7 @@ add_feature() {
 
 add_feature_v2() {
     type=$1
-    shift # 移除第一个参数，剩下都是 feature 项
+    shift
 
     case "$type" in
         oplus_feature)
@@ -514,7 +475,7 @@ add_feature_v2() {
             base_file="com.oplus.app-features"
             root_tag="extend_features"
             node_tag="app_feature"
-            attr_prefix='name=' # 后面拼上 args
+            attr_prefix='name='
             ;;
         permission_feature)
             dir="build/portrom/images/my_product/etc/permissions"
@@ -539,7 +500,6 @@ add_feature_v2() {
     output_file="$dir/${base_file}-ext-splus.xml"
     mkdir -p "$dir"
 
-    # 如果文件不存在，先创建
     if [[ ! -f "$output_file" ]]; then
         echo "创建新文件: $output_file"
         cat > "$output_file" <<EOF
@@ -550,50 +510,39 @@ EOF
     fi
 
     for entry in "$@"; do
-    IFS='^' read -r feature comment extra <<< "$entry"
-    
-    [[ "$feature" == "$comment" ]] && comment=""
-    
-    [[ -z "$extra" ]] && extra=""
+        IFS='^' read -r feature comment extra <<< "$entry"
+        [[ "$feature" == "$comment" ]] && comment=""
+        [[ -z "$extra" ]] && extra=""
 
-found=0
-for xml in $(find build/portrom/images/my_product/etc/ -type f -name "*.xml"); do
-	if grep -n "$feature" "$xml" | grep -vq "<!--"; then
-           blue "功能${feature}已存在，跳过" "Feature $feature already exists, skipping..."
-           found=1
-           break
-    fi
-done
+        found=0
+        for xml in $(find build/portrom/images/my_product/etc/ -type f -name "*.xml"); do
+            if grep -n "$feature" "$xml" | grep -vq "<!--"; then
+                blue "功能${feature}已存在，跳过" "Feature $feature already exists, skipping..."
+                found=1
+                break
+            fi
+        done
 
-    if [[ $found == 0 ]]; then
-        blue "✅ 添加 feature: $feature" "✅ feature: $feature Added."
-
-        if [[ "$type" == "app_feature" ]]; then
+        if [[ $found == 0 ]]; then
+            blue "✅ 添加 feature: $feature" "✅ feature: $feature Added."
             attrs="name=\"$feature\""
             [[ -n "$extra" ]] && attrs="$attrs $extra"
-        else
-            attrs="name=\"$feature\""
-            [[ -n "$extra" ]] && attrs="$attrs $extra"
-        fi
 
-        # 写入备注
-        if [[ -n "$comment" ]]; then
-            sed -i "/<\/$root_tag>/i\\\    <!-- $comment -->" "$output_file"
+            if [[ -n "$comment" ]]; then
+                sed -i "/<\/$root_tag>/i\\\    <!-- $comment -->" "$output_file"
+            fi
+            sed -i "/<\/$root_tag>/i\\\    <$node_tag $attrs\/>" "$output_file"
         fi
-        # 写入 feature 节点
-        sed -i "/<\/$root_tag>/i\\\    <$node_tag $attrs\/>" "$output_file"
-    fi
-done
+    done
 }
 
 remove_feature() {
     feature=$1
-    force=$2  # 第二个参数，可为 "force"
+    force=$2
 
     if [[ "$force" == "force" ]]; then
         blue "强制删除模式开启：忽略原机检测，直接删除 $feature"
     else
-        # 非强制模式才执行原机检测逻辑
         for file in $(find build/baserom/images/my_product/etc/ -type f -name "*.xml"); do
             if grep -nq "<!--.*$feature.*-->" "$file"; then
                 blue "原机有该feature：$feature，但已被注释，继续删除" "Deleting $feature from $(basename $file) as it is commented out..."
@@ -604,7 +553,6 @@ remove_feature() {
         done 
     fi
 
-    # 无论是否强制模式，只要执行到这里，就删除 portrom 中的 feature
     for file in $(find build/portrom/images/my_product/etc/ -type f -name "*.xml"); do
         if grep -nq "$feature" "$file"; then
             sed -i "/$feature/d" "$file"
@@ -614,7 +562,6 @@ remove_feature() {
 }
 
 update_prop_from_base() {
-
     source_build_prop="build/baserom/images/my_product/build.prop"
     target_build_prop="build/portrom/images/my_product/build.prop"
 
@@ -633,7 +580,6 @@ update_prop_from_base() {
             echo "$key=$value" >> "$target_build_prop"
         fi
     done < "$source_build_prop"
-
 }
 
 add_prop(){
@@ -645,16 +591,14 @@ add_prop(){
     elif grep -q "${prop}" build/portrom/images/my_product/build.prop;then
         blue "修改prop: $prop=$value" "Editing prop: $prop=$value"
         sed -i "s/${prop}=.*/${prop}=${value}/g" build/portrom/images/my_product/build.prop
-
     fi
-        
 }
 
 remove_prop(){
     prop=$1
     if ! grep -q "${prop}" build/baserom/images/my_product/build.prop;then
-    blue "删除prop: $prop" "Remove prop: $prop"
-    sed -i "/${prop}/d" build/portrom/images/my_product/build.prop
+        blue "删除prop: $prop" "Remove prop: $prop"
+        sed -i "/${prop}/d" build/portrom/images/my_product/build.prop
     fi
 }
 
@@ -664,7 +608,6 @@ add_prop_v2(){
     splus_prop="build/portrom/images/my_product/etc/splus/build.prop"
     portrom_prop="build/portrom/images/my_product/build.prop"
 
-    # 如果两个文件都没有该prop，添加到splus_prop
     if ! grep -q "^${prop}=" "$splus_prop" && ! grep -q "^${prop}=" "$portrom_prop"; then
         blue "添加prop: $prop=$value" "Adding prop: $prop=$value"
         echo "$prop=$value" >> "$splus_prop"
@@ -689,20 +632,19 @@ remove_prop_v2() {
     
     if [[ -n ${force} ]]; then
         blue "Force remove prop: ${prop}"
-        # Match full attribute name OR attribute name prefix (with suffix)
         sed -i -E "/^(${escaped_prop}=|${escaped_prop}\.)/s/^/#/" build/portrom/images/my_product/etc/splus/build.prop
         sed -i -E "/^(${escaped_prop}=|${escaped_prop}\.)/s/^/#/" build/portrom/images/my_product/build.prop
     else
-        # Check if the original machine has this attribute (full name or prefix)
         if ! grep -q -E "^(${escaped_prop}=|${escaped_prop}\.)" build/baserom/images/my_product/build.prop; then
             blue "Remove prop: ${prop}"
             sed -i -E "/^(${escaped_prop}=|${escaped_prop}\.)/s/^/#/" build/portrom/images/my_product/etc/splus/build.prop
-			sed -i -E "/^(${escaped_prop}=|${escaped_prop}\.)/s/^/#/" build/portrom/images/my_product/build.prop
+            sed -i -E "/^(${escaped_prop}=|${escaped_prop}\.)/s/^/#/" build/portrom/images/my_product/build.prop
         else
             blue "Keep prop (exists in base): ${prop}"
         fi
     fi
 }
+
 prepare_base_prop() {
     source_build_prop="build/baserom/images/my_product/build.prop"
     target_build_prop="build/portrom/images/my_product/build.prop"
@@ -711,18 +653,13 @@ prepare_base_prop() {
     mkdir -p "$(dirname "$target_build_prop")"
     mkdir -p "$(dirname "$splus_prop")"
 
-    # 备份当前移植好的 portrom build.prop
     [[ ! -d tmp ]] && mkdir tmp
 
     cp -f "$target_build_prop" tmp/build.prop.portrom.bak
-
-    # 用 baserom 的内容覆盖 portrom build.prop
     cp -f "$source_build_prop" "$target_build_prop"
 
-    # 清空并初始化 splus.build.prop
-    echo "# 移植包新增的属性" > "$spluse_prop"
+    echo "# 移植包新增的属性" > "$splus_prop"
 
-    # 添加 import 到新 build.prop（避免重复）
     if ! grep -q "^import /mnt/vendor/my_product/etc/splus/build.prop" "$target_build_prop"; then
         echo "" >> "$target_build_prop"
         echo "import /mnt/vendor/my_product/etc/splus/build.prop" >> "$target_build_prop"
@@ -734,7 +671,6 @@ add_prop_from_port() {
     old_portrom_prop="tmp/build.prop.portrom.bak"
     splus_prop="build/portrom/images/my_product/etc/splus/build.prop"
     
-    # 强制添加的属性列表
     force_keys=(
         ro.build.version.oplusrom
         ro.build.version.oplusrom.display
@@ -743,44 +679,33 @@ add_prop_from_port() {
     )
 
     declare -A base_props
-    # 读取baserom属性
     while IFS='=' read -r key value; do
         [[ -z "$key" || "$key" =~ ^# ]] && continue
         base_props["$key"]="$value"
     done < "$base_build_prop"
 
-    # 创建临时文件处理
     temp_file=$(mktemp)
     
-    # 处理普通属性
     while IFS='=' read -r key value; do
         [[ -z "$key" || "$key" =~ ^# ]] && continue
-        
-        # 跳过强制添加的属性（后面统一处理）
         if [[ " ${force_keys[*]} " == *" $key "* ]]; then
             continue
         fi
-
         if [[ ! -v base_props["$key"] ]]; then
             echo "$key=$value" >> "$temp_file"
             blue "新增: $key=$value" "Added: $key=$value"
         fi
     done < "$old_portrom_prop"
 
-    # 处理强制添加属性
     for key in "${force_keys[@]}"; do
-        # 安全获取属性值（处理换行符）
         value=$(grep -m1 "^${key}=" "$old_portrom_prop" | awk -F'=' '{print $2}' | tr -d '\n\r')
-        
         if [[ -n "$value" ]]; then
-            # 删除可能已存在的旧值
             sed -i "/^${key}=/d" "$temp_file" 2>/dev/null
             echo "$key=$value" >> "$temp_file"
             blue "强制更新属性: $key=$value" "Force update: $key=$value"
         fi
     done
 
-    # 追加到最终文件
     cat "$temp_file" >> "$splus_prop"
     rm -f "$temp_file"
 }
@@ -806,7 +731,6 @@ smali_wrapper() {
         7z a -y -mx0 -tzip $(realpath $source_apk) $classes_dex >/dev/null || error "修改$source_apk" "Failed to modify $source_apk"
     done
     popd >/dev/null || exit
-    
     
     yellow "修补$source_apk 完成" "Fix $source_apk completed"
 }
@@ -840,11 +764,9 @@ baksmali_wrapper() {
 patch_smartsidecar() {
     blue "Patching SmartSidecar APK"
     SmartSideBarAPK=$(find build/portrom/images/ -type f -name "SmartSideBar.apk" )
-    #java -jar bin/apktool/APKEditor.jar d -i $SmartSideBarAPK -o tmp/SmartSideBar >/dev/null 2>&1
     baksmali_wrapper $SmartSideBarAPK
     RealmeUtilsSmali=$(find tmp/SmartSideBar -type f -name "RealmeUtils.smali")
     python3 bin/patchmethod.py $RealmeUtilsSmali "isRealmeBrand"
-    #java -jar bin/apktool/APKEditor.jar b -f -i tmp/SmartSideBar -o tmp/SmartSideBar.apk >/dev/null 2>&1
     smali_wrapper tmp/SmartSideBar tmp/SmartSideBar/SmartSideBar.apk
     zipalign -p -f -v 4 tmp/SmartSideBar/SmartSideBar.apk $SmartSideBarAPK > /dev/null 2>&1
     apksigner sign -v --key otatools/key/testkey.pk8 --cert otatools/key/testkey.x509.pem $SmartSideBarAPK
@@ -853,39 +775,35 @@ patch_smartsidecar() {
 
 convert_version_to_number() {
     local version="$1"
-    # 按点号分割版本号
     IFS='.' read -ra parts <<< "$version"
-    
-    # 确保至少有3个部分，不足的补0
     local major=${parts[0]:-0}
     local minor=${parts[1]:-0}
     local patch=${parts[2]:-0}
-    
-    # 转换为数值：major*10000 + minor*100 + patch
     echo $((major * 10000 + minor * 100 + patch))
+}
+
+ver_gte() {
+    local current_num target_num
+    current_num=$(convert_version_to_number "$1")
+    target_num=$(convert_version_to_number "$2")
+    [[ $current_num -ge $target_num ]]
 }
 
 get_oplusrom_version() {
     local max_version=""
     local max_version_number=0
-    
-    # 可能的build.prop文件路径
     local prop_files=(
         "build/portrom/images/my_manifest/build.prop"
         "build/portrom/images/my_product/build.prop"
     )
     
-    # 遍历所有可能的build.prop文件
     for prop_file in "${prop_files[@]}"; do
         if [[ -f "$prop_file" ]]; then
             local version_value=$(grep -E "^ro\.build\.version\.oplusrom\.display=" "$prop_file" 2>/dev/null | cut -d'=' -f2)
             if [[ -n "$version_value" ]]; then
                 local clean_version=$(echo "$version_value" | sed 's/[^0-9.]//g')
-                # 转换为数值进行比较
                 IFS='.' read -ra parts <<< "$clean_version"
                 local version_number=$((${parts[0]:-0} * 10000 + ${parts[1]:-0} * 100 + ${parts[2]:-0}))
-                
-                # 如果当前版本号大于已知的最大版本号，则更新
                 if [[ $version_number -gt $max_version_number ]]; then
                     max_version_number=$version_number
                     max_version="$clean_version"
@@ -898,7 +816,6 @@ get_oplusrom_version() {
 }
 
 trap 'error "Script interrupted! Exiting to prevent accidental deletion." ; exit 1' SIGINT
-
 
 add_module() {
     source $1
@@ -924,4 +841,155 @@ resolveDownloadCheck() {
 
 fetchOTA() {
     python tomboy_lite.py --anti 1 --mode taste $1 $2 | grep downloadCheck
+}
+
+# =========================================================
+# Android 17 Compatibility Helpers (for A16+ Base ROMs)
+# =========================================================
+
+ensure_android_ext_shared_library() {
+    local image_root="build/portrom/images"
+    local target="${image_root}/my_bigball/non_overlay/app/GoogleExtShared/GoogleExtShared.apk"
+    local source="" candidate
+    [[ -d "${image_root}/my_bigball" ]] || return 0
+    if [[ ! -f "${target}" ]]; then
+        for candidate in \
+            "${image_root}/my_product/non_overlay/app/GoogleExtShared/GoogleExtShared.apk" \
+            "build/baserom/images/my_product/non_overlay/app/GoogleExtShared/GoogleExtShared.apk"; do
+            if [[ -f "${candidate}" ]]; then
+                source="${candidate}"
+                break
+            fi
+        done
+        [[ -n "${source}" ]] || return 0
+        mkdir -p "$(dirname "${target}")" || return 1
+        mv -f -- "${source}" "${target}" || return 1
+    fi
+
+    local contexts="${image_root}/config/my_bigball_file_contexts"
+    local fs_config="${image_root}/config/my_bigball_fs_config"
+    if [[ -f "${contexts}" ]] && ! grep -qF '/my_bigball/non_overlay/app/GoogleExtShared' "${contexts}"; then
+        printf '%s\tu:object_r:system_file:s0\n' \
+            '/my_bigball/non_overlay/app/GoogleExtShared(/.*)?' >> "${contexts}"
+    fi
+    if [[ -f "${fs_config}" ]] && ! grep -qF 'my_bigball/non_overlay/app/GoogleExtShared' "${fs_config}"; then
+        printf '%s\t0 0 755\n' 'my_bigball/non_overlay/app/GoogleExtShared' >> "${fs_config}"
+    fi
+}
+
+a17_patch_vendor_context_file() {
+    local contexts_file="$1"
+    local temp_file="${contexts_file}.a17.$$"
+    [[ -f "${contexts_file}" ]] || return 0
+
+    awk '
+        BEGIN {
+            count = split("FrameworksResTarget_Vendor SecureElementResTarget_Vendor WifiResMainlineTarget WifiResMainlineTarget_spf WifiResTarget WifiResTarget_spf", names, " ");
+        }
+        {
+            for (i = 1; i <= count; ++i) {
+                if (index($0, "/vendor/overlay/" names[i]) == 1)
+                    sub(/u:object_r:vendor_file:s0[[:space:]]*$/, "u:object_r:vendor_overlay_file:s0");
+            }
+            print;
+        }
+    ' "${contexts_file}" > "${temp_file}" || { rm -f -- "${temp_file}"; return 1; }
+    mv -f -- "${temp_file}" "${contexts_file}" || return 1
+
+    if ! grep -Fq '/vendor/overlay(/.*)?' "${contexts_file}"; then
+        printf '/vendor/overlay(/.*)? u:object_r:vendor_overlay_file:s0\n' >> "${contexts_file}" || return 1
+    fi
+    if ! grep -Eq '^/dev/ion[[:space:]]' "${contexts_file}"; then
+        printf '/dev/ion u:object_r:ion_device:s0\n' >> "${contexts_file}" || return 1
+    fi
+}
+
+a17_stage_compat() {
+    [[ "${port_android_version:-}" == "17" ]] || return 0
+    blue "Applying Android 17 compatibility fixes..."
+
+    local images_root="build/portrom/images"
+
+    # 1. Patch vendor SELinux file_contexts (build config + runtime copy)
+    a17_patch_vendor_context_file "${images_root}/config/vendor_file_contexts" || return 1
+    a17_patch_vendor_context_file "${images_root}/vendor/etc/selinux/vendor_file_contexts" || return 1
+    green "A17 vendor_file_contexts patched."
+
+    # 2. Allow renameat2 in qspm seccomp policy
+    local qspm_policy="${images_root}/vendor/etc/seccomp_policy/qspm.policy"
+    if [[ -f "${qspm_policy}" ]]; then
+        if ! grep -qxF 'renameat2: 1' "${qspm_policy}"; then
+            if grep -qxF 'renameat: 1' "${qspm_policy}"; then
+                sed -i '/^renameat: 1$/a renameat2: 1' "${qspm_policy}"
+            else
+                printf '\nrenameat2: 1\n' >> "${qspm_policy}"
+            fi
+        fi
+        green "A17 qspm.policy patched (renameat2 allowed)."
+    fi
+
+    # 3. Disable NFC debug/smartcard recording defaults
+    local my_prod_prop="${images_root}/my_product/build.prop"
+    if [[ -f "${my_prod_prop}" ]]; then
+        sed -i '/^persist\.nfc\.smartcard\.recorder\.enable=/d' "${my_prod_prop}"
+        sed -i '/^persist\.nfc\.vendor_debug_enabled=/d' "${my_prod_prop}"
+        sed -i '/^persist\.nfc\.snoop_log_mode=/d' "${my_prod_prop}"
+        {
+            echo "persist.nfc.smartcard.recorder.enable=false"
+            echo "persist.nfc.vendor_debug_enabled=false"
+            echo "persist.nfc.snoop_log_mode=filtered"
+        } >> "${my_prod_prop}"
+        green "A17 NFC default properties applied."
+    fi
+
+    # 4. Patch OplusWifiResource.apk (fixes A17 WifiService radioStats NPE bootloop)
+    local wifi_rro="${images_root}/system_ext/overlay/OplusWifiResource.apk"
+    local framework_res="${images_root}/system/system/framework/framework-res.apk"
+    local oplus_framework_res="${images_root}/system_ext/framework/oplus-framework-res.apk"
+    local apkeditor_jar="bin/apktool/APKEditor.jar"
+    local apksigner="otatools/bin/apksigner"
+    local signing_key="otatools/key/testkey.pk8"
+    local signing_cert="otatools/key/testkey.x509.pem"
+
+    if [[ -f "${wifi_rro}" && -f "${framework_res}" && -f "${oplus_framework_res}" ]]; then
+        local a17_tmp decoded_dir unsigned_apk signed_apk bool_file
+        a17_tmp="$(mktemp -d "${TMPDIR:-tmp}/a17-wifi.XXXXXX")"
+        decoded_dir="${a17_tmp}/OplusWifiResource"
+        unsigned_apk="${a17_tmp}/OplusWifiResource-unsigned.apk"
+        signed_apk="${a17_tmp}/OplusWifiResource-signed.apk"
+
+        blue "Patching OplusWifiResource.apk for Android 17..."
+        java -jar "${apkeditor_jar}" d -f -t xml \
+            -i "${wifi_rro}" -o "${decoded_dir}" \
+            -framework "${framework_res}" -framework "${oplus_framework_res}" || {
+            error "APKEditor failed to decode OplusWifiResource.apk"
+            rm -rf -- "${a17_tmp}"
+            return 1
+        }
+
+        bool_file="$(grep -R -l --include='bools.xml' 'config_wifiChannelUtilizationOverrideEnabled' "${decoded_dir}" 2>/dev/null | head -n 1)"
+        if [[ -n "${bool_file}" ]]; then
+            sed -E -i 's#(<bool[[:space:]]+name="config_wifiChannelUtilizationOverrideEnabled">)[^<]*(</bool>)#\1true\2#' "${bool_file}"
+            java -jar "${apkeditor_jar}" b -f \
+                -i "${decoded_dir}" -o "${unsigned_apk}" \
+                -framework "${framework_res}" -framework "${oplus_framework_res}" || {
+                error "APKEditor failed to rebuild OplusWifiResource.apk"
+                rm -rf -- "${a17_tmp}"
+                return 1
+            }
+            "${apksigner}" sign --in "${unsigned_apk}" --out "${signed_apk}" \
+                --key "${signing_key}" --cert "${signing_cert}" \
+                --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true || {
+                error "Failed to sign OplusWifiResource.apk"
+                rm -rf -- "${a17_tmp}"
+                return 1
+            }
+            chmod --reference="${wifi_rro}" "${signed_apk}" 2>/dev/null || true
+            cp -p -- "${signed_apk}" "${wifi_rro}"
+            green "OplusWifiResource.apk patched and signed."
+        else
+            yellow "config_wifiChannelUtilizationOverrideEnabled not found in OplusWifiResource.apk; skipping."
+        fi
+        rm -rf -- "${a17_tmp}"
+    fi
 }
