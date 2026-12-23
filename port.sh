@@ -917,10 +917,10 @@ echo "ro.oplus.audio.support.qva_record=1" >> $SPROP_FILE
 echo "ro.audio.asyncdump.support=1" >> $SPROP_FILE
 echo "ro.audio.setux.disable=true" >> $SPROP_FILE
 
-if [[ $(cat build/baserom/images/my_product/build.prop | grep "ro.oplus.audio.effect.type" | cut -d "=" -f 2) == "dolby" ]] ;then
-    blue "Fix Dolby + App Specific volume adjustment for SM6450"
-    unzip -o devices/common/dolby_fix.zip -d build/portrom/images/
-fi
+#if [[ $(cat build/baserom/images/my_product/build.prop | grep "ro.oplus.audio.effect.type" | cut -d "=" -f 2) == "dolby" ]] ;then
+#    blue "Fix Dolby + App Specific volume adjustment for SM6450"
+#    unzip -o devices/common/dolby_fix.zip -d build/portrom/images/
+#fi
 
 mkdir -p build/portrom/images/my_product/etc/splus/
 cp -rf 12p/build.prop build/portrom/images/my_product/etc/splus/
