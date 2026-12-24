@@ -6,9 +6,9 @@
 
 # Based on Android 16 / 17
 
-# Test Base ROM: Realme 12 Pro (realmeUI_16.0.5.700)
+# Test Base ROM: Realme 12 Pro (realmeUI_16.0.5.1301)
 
-# Test Port ROM: OnePlus 11 (ColorOS_16.0.5.701), OnePlus 12(ColorOS_16.0.7.200), OnePlus 15 (A17)
+# Test Port ROM: OnePlus 13 (ColorOS_16.0.10.500), OnePlus 12(ColorOS_16.0.10.500), OnePlus 15 (A17)
 
 build_user="SUMIT"
 build_host="@gtxlegend"
@@ -302,7 +302,7 @@ for part in ${super_list};do
         rm -rf "${work_dir}/build/baserom/images/${part}.img"
         ) &
     else
-        yellow "跳过从PORTROM提取分区[${part}]" "Skip extracting [${part}] from PORTROM"
+        yellow "Skip extracting [${part}] from PORTROM"
     fi
 done
 wait
@@ -489,7 +489,7 @@ fi
 for prop_file in $(find build/portrom/images/vendor/ -name "*.prop"); do
     vndk_version=$(< "$prop_file" grep "ro.vndk.version" | awk "NR==1" | cut -d '=' -f 2)
     if [ -n "$vndk_version" ]; then
-        yellow "ro.vndk.version为$vndk_version" "ro.vndk.version found in $prop_file: $vndk_version"
+        yellow "ro.vndk.version found in $prop_file: $vndk_version"
         break
     fi
 done
@@ -733,7 +733,7 @@ debloat_apps=(
     "ChildrenSpace" "KeKeMarket" "LinktoWindows" "OplusGames" "FinShellWallet"
     "Gamecenter" "OPCommunity" "OplusQuickGame" "OPPOStore" "Music" "KeKeOplusThemeStore-CN"
     "TasWallet" "BeaconLink" "CarLink" "Browser" "KeKeThemeSpace" "Gemini" "AndroidAutoStub"
-    "GoogleContacts" "GoogleDialer" "Messages"
+    "GoogleContacts" "GoogleDialer" "Messages" "GPay3"
 )
 
 # Apps to keep
@@ -824,9 +824,22 @@ done
 
 remove_prop_v2 "persist.oplus.software.alertslider.location"
 
-# Enable early ADB for bootloop debugging
-sed -i -e '$a\'$'\n''persist.adb.notify=0' build/portrom/images/system/system/build.prop
-sed -i -e '$a\'$'\n''persist.sys.usb.config=mtp,adb' build/portrom/images/system/system/build.prop
+# Enable early insecure ADB for bootloop debugging (remove before final release)
+for prop_file in \
+    build/portrom/images/system/system/build.prop \
+    build/portrom/images/vendor/build.prop \
+    build/portrom/images/odm/build.prop; do
+    if [[ -f "$prop_file" ]]; then
+        sed -i '/^ro\.adb\.secure=/d;/^ro\.debuggable=/d;/^persist\.sys\.usb\.config=/d;/^sys\.usb\.config=/d' "$prop_file"
+        {
+            echo "ro.adb.secure=0"
+            echo "ro.debuggable=1"
+            echo "persist.adb.notify=0"
+            echo "persist.sys.usb.config=adb"
+            echo "sys.usb.config=adb"
+        } >> "$prop_file"
+    fi
+done
 
 base_rom_density=$(grep "ro.sf.lcd_density" --include="*.prop" -r build/baserom/images/my_product | head -n 1 | cut -d "=" -f2)
 [ -z ${base_rom_density} ] && base_rom_density=480
@@ -916,11 +929,6 @@ echo "ro.oplus.audio.support.ocar=1" >> $SPROP_FILE
 echo "ro.oplus.audio.support.qva_record=1" >> $SPROP_FILE
 echo "ro.audio.asyncdump.support=1" >> $SPROP_FILE
 echo "ro.audio.setux.disable=true" >> $SPROP_FILE
-
-#if [[ $(cat build/baserom/images/my_product/build.prop | grep "ro.oplus.audio.effect.type" | cut -d "=" -f 2) == "dolby" ]] ;then
-#    blue "Fix Dolby + App Specific volume adjustment for SM6450"
-#    unzip -o devices/common/dolby_fix.zip -d build/portrom/images/
-#fi
 
 mkdir -p build/portrom/images/my_product/etc/splus/
 cp -rf 12p/build.prop build/portrom/images/my_product/etc/splus/
