@@ -619,6 +619,19 @@ if [[ -f "${targetGallery}" ]]; then
     blue "AI Editor Unlocked successfully."
 fi
 
+# Fix SIM power-off: stub getRadioLinkInfo in A17 SubsystemApp (AIDL shift hits A16 setUimPowerStatus(0))
+targetSubsysApk="build/portrom/images/system_ext/app/SubsystemApp/SubsystemApp.apk"
+if [[ -f "${targetSubsysApk}" ]]; then
+    blue "Patching SubsystemApp.apk to prevent getRadioLinkInfo -> setUimPowerStatus(0)"
+    cp -p -- "${targetSubsysApk}" "tmp/SubsystemApp.apk.bak"
+    java -jar bin/apktool/APKEditor.jar d -f -i "${targetSubsysApk}" -o tmp/SubsystemApp ${extra_args} || exit 1
+    python3 bin/patchmethod_v2.py -d tmp/SubsystemApp/ -k "getRadioLinkInfo" -return void
+    java -jar bin/apktool/APKEditor.jar b -f -i tmp/SubsystemApp -o "${targetSubsysApk}" ${extra_args} || exit 1
+    # Remove precompiled oat so Android loads the patched DEX
+    rm -rfv "build/portrom/images/system_ext/app/SubsystemApp/oat"
+fi
+
+
 targetSettings=$(find build/portrom/images/ -type f -name "Settings.apk" -print -quit)
 if [[ $port_android_version -ge 16 ]] && [[ -f "${targetSettings}" ]]; then
     blue "Adding credits to ROM version"
