@@ -619,17 +619,21 @@ if [[ -f "${targetGallery}" ]]; then
     blue "AI Editor Unlocked successfully."
 fi
 
-# Fix SIM power-off: stub getRadioLinkInfo in A17 SubsystemApp (AIDL shift hits A16 setUimPowerStatus(0))
-targetSubsysApk="build/portrom/images/system_ext/app/SubsystemApp/SubsystemApp.apk"
-if [[ -f "${targetSubsysApk}" ]]; then
-    blue "Patching SubsystemApp.apk to prevent getRadioLinkInfo -> setUimPowerStatus(0)"
-    cp -p -- "${targetSubsysApk}" "tmp/SubsystemApp.apk.bak"
-    java -jar bin/apktool/APKEditor.jar d -f -i "${targetSubsysApk}" -o tmp/SubsystemApp ${extra_args} || exit 1
-    python3 bin/patchmethod_v2.py -d tmp/SubsystemApp/ -k "getRadioLinkInfo" -return void
-    java -jar bin/apktool/APKEditor.jar b -f -i tmp/SubsystemApp -o "${targetSubsysApk}" ${extra_args} || exit 1
-    # Remove precompiled oat so Android loads the patched DEX
-    rm -rfv "build/portrom/images/system_ext/app/SubsystemApp/oat"
-fi
+# Fix SIM power-off: stub getRadioLinkInfo in A17 subsystem jars (AIDL shift hits A16 setUimPowerStatus(0))
+for subsys_jar in \
+    "build/portrom/images/system_ext/framework/oplus-subsystem-service.jar" \
+    "build/portrom/images/system_ext/framework/vendor-subsystem-service.jar"; do
+    if [[ -f "${subsys_jar}" ]]; then
+        jar_name=$(basename "${subsys_jar}" .jar)
+        blue "Patching ${jar_name}.jar to prevent getRadioLinkInfo -> setUimPowerStatus(0)"
+        java -jar bin/apktool/APKEditor.jar d -f -i "${subsys_jar}" -o "tmp/${jar_name}" ${extra_args} || exit 1
+        python3 bin/patchmethod_v2.py -d "tmp/${jar_name}/" -k "getRadioLinkInfo" -return void
+        java -jar bin/apktool/APKEditor.jar b -f -i "tmp/${jar_name}" -o "${subsys_jar}" ${extra_args} || exit 1
+        # Remove precompiled oat/vdex/odex so Android loads the patched jar
+        rm -rfv "build/portrom/images/system_ext/framework/oat/arm64/${jar_name}."* \
+                "build/portrom/images/system_ext/framework/oat/arm/${jar_name}."*
+    fi
+done
 
 
 targetSettings=$(find build/portrom/images/ -type f -name "Settings.apk" -print -quit)
