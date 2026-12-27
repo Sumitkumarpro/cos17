@@ -661,57 +661,6 @@ EOF
     fi
 done
 
-# Patch framework.jar to advertise HDR10 (2), HLG (3), HDR10+ (4)
-fw_jar="build/portrom/images/system/system/framework/framework.jar"
-if [[ -f "${fw_jar}" ]]; then
-    blue "Patching framework.jar for HDR10/HLG/HDR10+"
-    java -jar bin/apktool/APKEditor.jar d -f -i "${fw_jar}" -o "tmp/framework_hdr" ${extra_args} || exit 1
-
-    python3 - << 'EOF'
-import glob, re
-
-replacement = """.method public getSupportedHdrTypes()[I
-    .registers 4
-
-    const/4 v0, 0x3
-    new-array v0, v0, [I
-    const/4 v1, 0x0
-    const/4 v2, 0x2
-    aput v2, v0, v1
-    const/4 v1, 0x1
-    const/4 v2, 0x3
-    aput v2, v0, v1
-    const/4 v1, 0x2
-    const/4 v2, 0x4
-    aput v2, v0, v1
-    return-object v0
-.end method"""
-
-pattern = re.compile(r'\.method public getSupportedHdrTypes\(\)\[I.*?\.end method', re.DOTALL)
-patched = 0
-
-for target in ["Display$HdrCapabilities.smali", "Display$Mode.smali"]:
-    for path in glob.glob(f"tmp/framework_hdr/**/{target}", recursive=True):
-        with open(path, "r", encoding="utf-8") as f:
-            content = f.read()
-        new_content, count = pattern.subn(replacement, content)
-        if count > 0:
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(new_content)
-            print(f"[HDR PATCH] Patched {path} ({count} match)")
-            patched += count
-
-if patched == 0:
-    raise SystemExit("[HDR PATCH] ERROR: getSupportedHdrTypes not found!")
-EOF
-
-    java -jar bin/apktool/APKEditor.jar b -f -i "tmp/framework_hdr" -o "${fw_jar}" ${extra_args} || exit 1
-    rm -rfv build/portrom/images/system/system/framework/arm64/boot-framework.* \
-            build/portrom/images/system/system/framework/arm/boot-framework.* \
-            build/portrom/images/system/system/framework/oat/arm64/framework.*
-fi
-
-
 targetSettings=$(find build/portrom/images/ -type f -name "Settings.apk" -print -quit)
 if [[ $port_android_version -ge 16 ]] && [[ -f "${targetSettings}" ]]; then
     blue "Adding credits to ROM version"
@@ -1131,6 +1080,8 @@ oplus_features=(
     "oplus.software.systemui.pin_task^钉到流体云"
     "oplus.software.radio.hfp_comm_shared_support^iPhone互联"
     "oplus.hardware.display.motion_sickness^晕动舒缓提示"
+    "oplus.software.display.hdr_enhance"
+    "oplus.software.display.hdr_enhance_brightness_support"
 )
 
 for oplus_feature in "${oplus_features[@]}"; do
