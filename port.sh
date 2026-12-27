@@ -619,7 +619,7 @@ if [[ -f "${targetGallery}" ]]; then
     blue "AI Editor Unlocked successfully."
 fi
 
-# Fix SIM power-off: stub getRadioLinkInfo in A17 subsystem jars (AIDL shift hits A16 setUimPowerStatus(0))
+# Fix SIM power-off: stub concrete getRadioLinkInfo()V in A17 subsystem jars
 for subsys_jar in \
     "build/portrom/images/system_ext/framework/oplus-subsystem-service.jar" \
     "build/portrom/images/system_ext/framework/vendor-subsystem-service.jar"; do
@@ -627,7 +627,33 @@ for subsys_jar in \
         jar_name=$(basename "${subsys_jar}" .jar)
         blue "Patching ${jar_name}.jar to prevent getRadioLinkInfo -> setUimPowerStatus(0)"
         java -jar bin/apktool/APKEditor.jar d -f -i "${subsys_jar}" -o "tmp/${jar_name}" ${extra_args} || exit 1
-        python3 bin/patchmethod_v2.py -d "tmp/${jar_name}/" -k "getRadioLinkInfo" -return void
+
+        python3 - "tmp/${jar_name}" << 'EOF'
+import glob, re, sys
+
+root = sys.argv[1]
+pattern = re.compile(
+    r'(\.method (?!(?:[^\n]*\b(?:abstract|native)\b))[^\n]*\bgetRadioLinkInfo\([^\n]*\)V\n'
+    r'[ \t]*\.(?:registers|locals) \d+\n)'
+    r'.*?'
+    r'(\.end method)',
+    re.DOTALL
+)
+
+patched = 0
+for path in glob.glob(f"{root}/**/*.smali", recursive=True):
+    with open(path, "r", encoding="utf-8") as f:
+        content = f.read()
+    new_content, count = pattern.subn(r'\1\n    return-void\n\2', content)
+    if count > 0:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(new_content)
+        print(f"[SUBSYS PATCH] Patched {path} ({count} match)")
+        patched += count
+
+print(f"[SUBSYS PATCH] Total concrete methods patched in {root}: {patched}")
+EOF
+
         java -jar bin/apktool/APKEditor.jar b -f -i "tmp/${jar_name}" -o "${subsys_jar}" ${extra_args} || exit 1
         # Remove precompiled oat/vdex/odex so Android loads the patched jar
         rm -rfv "build/portrom/images/system_ext/framework/oat/arm64/${jar_name}."* \
